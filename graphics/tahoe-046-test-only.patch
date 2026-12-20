@@ -1,0 +1,15 @@
+--- a/tests/display13_power_dispatch.py
++++ b/tests/display13_power_dispatch.py
+@@ -212,7 +212,11 @@
+ if len(sys.argv) == 2:
+     image = Path(sys.argv[1]).read_bytes()
+     actual = hashlib.sha256(image).hexdigest()
+-    if actual != '1b9f425f46c2a833e3c819b1efc6b7be2f52eac80390f699f37b339d1134129f':
++    # Exact WhateverXe-Graphics 0.4.6 images, one per OS. Their signatures differ.
++    if actual not in {
++        '1b9f425f46c2a833e3c819b1efc6b7be2f52eac80390f699f37b339d1134129f',  # Sequoia
++        '115a4616e862228a8c82df6e52ba41ac02b9750f116352ff3575aadcc950888e',  # Tahoe
++    }:
+         sys.exit('Unexpected framebuffer SHA256: ' + actual)
+ 
+     def expect(offset, encoded):
